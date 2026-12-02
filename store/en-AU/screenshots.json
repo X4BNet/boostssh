@@ -1,0 +1,44 @@
+[
+  {
+    "source": "editor.png",
+    "category": "SSH TERMINAL",
+    "headline": "Edit files over SSH",
+    "output": "01-ssh-terminal.png",
+    "alt": "Vim displays a colour-highlighted Kubernetes manifest in an SSH session, with Ctrl, Alt, Fn, Esc and Tab keys below the editor."
+  },
+  {
+    "source": "cluster.png",
+    "category": "KUBERNETES",
+    "headline": "Check workload health",
+    "output": "02-cluster-overview.png",
+    "alt": "The shop namespace shows one pod that is not ready, available deployments and current pod CPU and memory use."
+  },
+  {
+    "source": "review.png",
+    "category": "DEPLOYMENT CHANGES",
+    "headline": "Preview a rollout",
+    "output": "03-review-a-change.png",
+    "alt": "The checkout deployment review shows the current and proposed container images, expected pod replacement and three of three pods ready."
+  },
+  {
+    "source": "pod-shell.png",
+    "category": "KUBERNETES EXEC",
+    "headline": "Open a shell in a pod",
+    "output": "04-pod-shell.png",
+    "alt": "An interactive shell in the web container shows its hostname, lists the web directory and tests the local HTTP endpoint."
+  },
+  {
+    "source": "connections.png",
+    "category": "CONNECTIONS",
+    "headline": "Keep your hosts organised",
+    "output": "05-saved-hosts.png",
+    "alt": "Development and Production groups in the connection list show saved hosts, protocols and addresses."
+  },
+  {
+    "source": "team.png",
+    "category": "TEAM ACCESS",
+    "headline": "Share selected connections",
+    "output": "06-team-sharing.png",
+    "alt": "The Operations team collection offers controls to add a connection, invite a teammate and use a personal SSH identity."
+  }
+]
