@@ -4,22 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google-site-verification" content="R6NVlud-j7a97r9Oa0qdDN7YN69LM0ZFueneXc_6SGQ">
-  <meta name="description" content="BoostSSH brings SSH, Mosh and Kubernetes management to Android, with encrypted Google Drive connection backups and shared collections.">
-  <title>BoostSSH — remote access for Android</title>
+  <title>BoostSSH — SSH and Kubernetes for Android</title>
+  <meta name="description" content="BoostSSH brings an SSH and Mosh terminal and a Kubernetes workspace to Android. Save connections, use your command-line tools and manage clusters from your phone.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="demos.js" defer></script>
 </head>
 <body>
-  <header class="shell masthead"><a class="brand" href="./"><img src="assets/icon.svg" width="38" height="38" alt=""><span>BoostSSH</span></a><nav aria-label="Main"><a href="#features">Features</a><a href="#kubernetes">Kubernetes</a><a href="privacy.html">Privacy</a></nav></header>
+  <header class="shell masthead">
+    <a class="brand" href="./"><img src="assets/icon.svg" width="36" height="36" alt="">BoostSSH</a>
+    <nav aria-label="Main"><a href="guides/ssh.html">SSH</a><a href="guides/kubernetes.html">Kubernetes</a><a href="./#guides">Guides</a></nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh">Google Play <span aria-hidden="true">↗</span></a>
+  </header>
   <main>
-    <section class="shell hero">
-      <div><p class="eyebrow">REMOTE ACCESS · ANDROID 16+</p><h1>Your servers.<br>Your clusters.</h1><p class="intro">SSH and Mosh terminals, Kubernetes management, and encrypted connection backups. Work with servers and clusters from your Android device.</p><a class="button" href="https://play.google.com/apps/testing/com.splitice.boostssh">Google Play testing <span aria-hidden="true">↗</span></a><p class="availability">Currently available to invited Google Play testers. Public availability is subject to Google Play review and production access.</p></div>
-      <div class="terminal" aria-label="Illustrative SSH terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">REMOTE SESSION</span></div><div class="terminal-body"><p><span class="prompt">$</span> ssh ops@server.example</p><p class="muted">Connected over SSH.</p><p><span class="prompt">ops@server:~ $</span> uptime</p><p>up 42 days, load average: 0.08</p><p><span class="prompt">ops@server:~ $</span> <span class="cursor">▌</span></p><span class="example-label">Illustrative terminal output</span></div></div>
+    <section class="stage" aria-labelledby="hero">
+      <div class="shell split">
+        <div class="pitch">
+          <p class="eyebrow"><i></i> BoostSSH in action</p>
+          <h1 id="hero">SSH and <br>Kubernetes <br><em>on Android.</em></h1>
+          <p class="lead">Use your favorite command-line tools over SSH or Mosh. Switch to the Kubernetes workspace to browse resources, stream logs and manage workloads.</p>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19L12.5 12zm1.6-1 9 9 2.8-2.8zm0 21 11.8-6.2-2.8-2.8zm13.3-14L14.6 12l3.3 3.5 4.2-2.3c1-.6 1-1.8 0-2.4z"/></svg>Buy on Google Play</a>
+          <p class="fine">Android 8.0+ · ARM64 or x86-64<br>See Google Play for local pricing and compatibility.</p>
+          <div class="jump"><a href="#ssh">SSH demo ↓</a><a href="#kubernetes">Kubernetes demo ↓</a></div>
+        </div>
+        <figure id="ssh">
+          <figcaption><span>SSH</span> Open a terminal</figcaption>
+          <div class="phone">
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/ssh.webp" src="assets/demos/ssh.mp4" aria-label="Open a saved SSH connection and run commands" aria-describedby="ssh-summary"></video>
+          </div>
+          <p id="ssh-summary">Tap a saved host to open a shell. Run any command available to your account on that machine.</p>
+          <a class="walk" href="guides/ssh.html#terminal">Use the terminal <span aria-hidden="true">→</span></a>
+        </figure>
+        <figure id="kubernetes">
+          <figcaption><span>Kubernetes</span> Explore a cluster</figcaption>
+          <div class="phone">
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/kubernetes.webp" src="assets/demos/kubernetes.mp4" aria-label="Open a pod from the cluster overview and inspect its events and logs" aria-describedby="kubernetes-summary"></video>
+          </div>
+          <p id="kubernetes-summary">See workload health at a glance. Tap a pod to inspect its containers, events and logs.</p>
+          <a class="walk" href="guides/kubernetes.html#logs">Explore the workspace <span aria-hidden="true">→</span></a>
+        </figure>
+      </div>
     </section>
-    <section class="feature-section" id="features"><div class="shell"><p class="eyebrow">A TOOLBOX FOR YOUR CONNECTIONS</p><div class="feature-grid"><article><span class="feature-number">01</span><h2>Connect and work</h2><p>SSH and Mosh sessions, port forwarding, reusable identities, connection groups, and terminal settings. Telnet and a local shell are also available.</p></article><article><span class="feature-number">02</span><h2>Manage Kubernetes</h2><p>Import kubeconfig contexts, browse cluster resources, follow container logs, open pod terminals and review YAML changes. Manage Helm releases and supported Argo CD and Flux resources.</p></article><article><span class="feature-number">03</span><h2>Keep an encrypted backup</h2><p>Optionally back up and sync SSH connections through your own Google Drive account. Personal backups use Drive’s private application storage and are encrypted on your device before upload.</p></article><article><span class="feature-number">04</span><h2>Share a collection</h2><p>Give a team access to selected SSH connections using Google Drive permissions and a separately shared collection code. Keep personal connections separate.</p></article></div></div></section>
-    <section class="shell privacy-note" id="kubernetes"><div><p class="eyebrow">KUBERNETES</p><h2>From cluster overview<br>to container shell.</h2></div><div><p>Switch contexts and namespaces, discover resources including custom resources, inspect health and events, stream logs, transfer container files and forward Pod or Service ports.</p><p>Validate manifests, preview changes with server dry-run, and apply YAML. Scale and restart workloads, manage rollouts, and use node maintenance tools. Work with Helm releases, Argo CD applications and Flux reconciliation when the corresponding APIs are available.</p><p>Cluster actions follow your Kubernetes permissions. Connect directly or through a saved SSH route. Kubernetes profiles, credentials and drafts are encrypted locally and stay on the device; they are excluded from Google Drive sync, shared collections and SSH backup files.</p></div></section>
-    <section class="shell privacy-note"><div><p class="eyebrow">YOUR DATA</p><h2>No developer account.<br>No developer analytics.</h2></div><div><p>Your saved connections and credentials are managed on your device. The developer does not receive your connection database, terminal sessions, or backup decryption keys. Google Drive is optional; local encrypted backup files work without it.</p><p>Google and the servers you choose have their own data practices. Read how backups, sharing and recovery work in our <a href="privacy.html">privacy policy</a>.</p></div></section>
+    <section class="night" id="features" aria-labelledby="changes">
+      <div class="shell split">
+        <div class="pitch">
+          <p class="eyebrow"><i></i> Terminal and cluster tools</p>
+          <h2 id="changes">Edit files and<br>review changes.</h2>
+          <p class="lead">Use your usual editor on a remote host. For Kubernetes, edit a resource directly in BoostSSH and preview the changes before applying them.</p>
+          <p class="fine">All four demos show BoostSSH on an Android emulator with sample data.</p>
+        </div>
+        <figure id="manifest">
+          <figcaption><span>SSH</span> Work with terminal apps</figcaption>
+          <div class="phone">
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/manifest.webp" src="assets/demos/manifest.mp4" aria-label="Edit a remote file in Vim and review it with Git" aria-describedby="manifest-summary"></video>
+          </div>
+          <p id="manifest-summary">Keep Ctrl, Esc and Tab within reach on the shortcut row, or hide it to see more of your terminal.</p>
+          <a class="walk" href="guides/ssh.html#keyboard">Customize the terminal <span aria-hidden="true">→</span></a>
+        </figure>
+        <figure id="deployment">
+          <figcaption><span>Kubernetes</span> Preview a deployment</figcaption>
+          <div class="phone">
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/deployment.webp" src="assets/demos/deployment.mp4" aria-label="Edit a deployment and compare the current and proposed container images" aria-describedby="deployment-summary"></video>
+          </div>
+          <p id="deployment-summary">Compare your draft with the live deployment and see what a change would affect.</p>
+          <a class="walk" href="guides/kubernetes.html#deployment">Review changes <span aria-hidden="true">→</span></a>
+        </figure>
+      </div>
+    </section>
+    <section id="guides" class="shell library" aria-labelledby="guide-title">
+      <p class="eyebrow"><i></i> Guides</p><h2 id="guide-title">Get started with BoostSSH</h2>
+      <div class="cards">
+        <a href="guides/ssh.html"><h3>SSH and Mosh</h3><p>Save hosts, reuse identities and return to sessions running in the background.</p></a>
+        <a href="guides/kubernetes.html"><h3>Kubernetes</h3><p>Import clusters, switch namespaces and work with pods and deployments.</p></a>
+        <a href="guides/backup.html"><h3>Backup and recovery</h3><p>Export a local file or set up encrypted backups with Google Drive.</p></a>
+        <a href="guides/sharing.html"><h3>Shared collections</h3><p>Share selected connections with a team and choose which credentials to include.</p></a>
+      </div>
+    </section>
+    <section class="shell closing">
+      <div><h2>Your connections, your choice.</h2>
+      <p>Use BoostSSH without a developer account or analytics. Google Drive is optional. Kubernetes profiles and drafts are excluded from SSH backups and sharing. Connecting sends requests to the services you choose. <a href="privacy.html">Read the privacy policy</a>.</p></div>
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19L12.5 12zm1.6-1 9 9 2.8-2.8zm0 21 11.8-6.2-2.8-2.8zm13.3-14L14.6 12l3.3 3.5 4.2-2.3c1-.6 1-1.8 0-2.4z"/></svg>Buy on Google Play</a>
+    </section>
   </main>
-  <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="mailto:me@mheard.com">Privacy contact</a></div></footer>
+  <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="./#guides">Guides</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></div></footer>
 </body>
 </html>

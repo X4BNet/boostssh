@@ -1,1 +1,1 @@
-SSH, Mosh and Kubernetes tools with encrypted Google Drive connection sync.
+SSH into servers, follow Kubernetes pod logs and open a shell in a container.

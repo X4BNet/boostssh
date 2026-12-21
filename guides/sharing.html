@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shared collections — BoostSSH guides</title>
+  <meta name="description" content="Give teammates access to selected connections through Google Drive. A collection has its own permissions and recovery code.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="../"><img src="../assets/icon.svg" width="36" height="36" alt="">BoostSSH</a>
+    <nav aria-label="Main"><a href="../guides/ssh.html">SSH</a><a href="../guides/kubernetes.html">Kubernetes</a><a href="../#guides">Guides</a></nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh">Google Play <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="document">
+    <p class="eyebrow"><i></i> <a href="../#guides">BoostSSH guides</a></p>
+    <h1>Shared collections</h1>
+    <p class="lead">Give teammates access to selected connections through Google Drive. A collection has its own permissions and recovery code.</p>
+
+    <h2>Create a collection</h2>
+    <ol>
+      <li>Set up <a href="backup.html">personal Drive sync</a> and save your personal recovery key. In <strong>Google Drive sync</strong>, open <strong>Shared collections</strong>.</li>
+      <li>On first use, choose <strong>Continue with Google Drive</strong> and review the additional Drive permission. BoostSSH needs broader access to find files that other members create in the registered collection folders.</li>
+      <li>Choose <strong>Add collection → Create a collection</strong>. Name the collection and save its recovery code. Keep the personal backup key private.</li>
+    </ol>
+    <h2>Publish a connection</h2>
+    <ol>
+      <li>Open the collection and choose <strong>Add a connection</strong>. Select a saved connection.</li>
+      <li>Review the connection and its dependencies, including any snippet text. Private identities are omitted by default. For individual sign-ins, each member can bind their own private identity.</li>
+      <li>Confirm the items you intend to publish. The shared copy is separate from your personal connection. Check that the intended records appear in the collection.</li>
+    </ol>
+    <aside><p><strong>Before including credentials</strong> · Anyone with access and the collection code can read the credentials you publish, including readers. A masked password in the preview can still be shared if you explicitly include it. Kubernetes profiles, credentials and drafts are excluded.</p></aside>
+
+    <h2>Invite a teammate or join</h2>
+    <p>An owner or authorized member can invite someone using their Google account address. Give readers access to use the connections. Give editors access when they need to publish changes.</p>
+    <p>Send the Drive folder link and deliver the collection recovery code through a separate trusted channel. The recipient signs in with the invited account and opens <strong>Shared collections → Add collection → Join a collection</strong>. Enter the folder link and recovery code. Both access to the folder and the code are required.</p>
+    <h2>When access changes</h2>
+    <p>Review Drive access when a teammate leaves. Removing access and changing the collection code can limit future access. Recipients may still have saved copies. Replace shared credentials at the server when someone should no longer be able to use them.</p>
+    <p>Read how <a href="../privacy.html">Drive permissions and recovery</a> work, or return to <a href="ssh.html">SSH and Mosh</a>.</p>
+  </main>
+  <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="../#guides">Guides</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+import sys
+
+from ui import action, record
+
+scenes = {
+    # Atlas, Overview, shop namespace. The second pod is checkout.
+    "kubernetes": [
+        "wait:1.4",
+        "tap:162,681",
+        "wait:2.5",
+        "tap:268,829",
+        "wait:2.4",
+        "tap:445,283",
+        "wait:2",
+        "tap:92,286",
+        "wait:1",
+        "tap:208,1016",
+        "wait:2",
+    ],
+    "deployment": [
+        "wait:0.7",
+        "tap:505,665",
+        "wait:1.4",
+        "tap:234,803",
+        "wait:1.3",
+        "tap:554,410",
+        "wait:1.6",
+        "tap:657,1164",
+        "wait:1",
+        "input keyevent 123 67 67 67",
+        "text:5.0",
+        "wait:0.8",
+        "key:4",
+        "wait:0.6",
+        "input swipe 673 1074 673 340 150",
+        "wait:1.2",
+        "tap:320,1135",
+        "wait:1.4",
+        "tap:550,299",
+        "wait:1.6",
+    ],
+    "ssh": [
+        "wait:0.6",
+        "tap:138,621",
+        "wait:3",
+        "text:df -h",
+        "wait:0.65",
+        "key:66",
+        "wait:2.1",
+        "text:tail api.log",
+        "wait:0.75",
+        "key:66",
+        "wait:1.4",
+    ],
+    "manifest": [
+        "text:git diff",
+        "wait:0.5",
+        "key:66",
+        "wait:1.8",
+        "text:vim staging.yaml",
+        "wait:0.5",
+        "key:66",
+        "wait:1.6",
+        "text:$",
+        "wait:0.5",
+        "text:r4",
+        "wait:1.6",
+        "text:ZZ",
+        "wait:0.7",
+        "text:git diff",
+        "wait:0.4",
+        "key:66",
+        "wait:1",
+    ],
+}
+name = sys.argv[1]
+record(name, scenes[name])
+action("screen")

@@ -1,31 +1,16 @@
-Manage servers and Kubernetes clusters from Android with BoostSSH. Open SSH and Mosh sessions, troubleshoot workloads, organise connections and identities, and keep an encrypted SSH connection backup in your own Google Drive.
+Use BoostSSH to get a shell on a server or find out why a Kubernetes pod keeps restarting. Open an SSH session from your phone, or select a workload to read its events, follow its container logs and open a shell in the affected container.
 
-REMOTE ACCESS
-• SSH terminal sessions with password or private-key identities
-• Mosh, Telnet and a local shell
-• Port forwarding, connection groups and reusable snippets
-• Host-key verification for SSH and Mosh
-• Terminal appearance and input settings
+A terminal for the work at hand
+Connect over SSH or Mosh, or open a local shell. Bring up the shortcut keys for Ctrl, Esc and Tab when editing a file, then hide them to see more output. Adjust the font size and colour scheme, copy text from scrollback and keep frequently used commands as snippets. Leave a session running in the background and tap its notification to return to the same terminal.
 
-KUBERNETES WORKSPACE
-• Import kubeconfig files, select contexts and switch namespaces
-• Browse resources and CRDs, inspect health, conditions and events
-• Follow container logs, open pod exec/attach terminals and transfer files
-• Forward Pod and Service ports; connect directly or through a saved SSH route
-• Edit and validate YAML, preview server dry-run results and apply changes
-• Scale and restart workloads, manage rollouts and perform node maintenance
-• Manage Helm releases and supported Argo CD and Flux resources
-• View Metrics Server usage and optional Prometheus metrics when available
+From cluster overview to container shell
+Import a kubeconfig, choose a context and switch namespaces. Browse Deployments, StatefulSets, DaemonSets and Pods. Check readiness and events, follow logs for a specific container, or open an interactive exec session. You can also forward a Pod or Service port to your device.
 
-Cluster actions follow your Kubernetes permissions and the APIs/controllers installed in your cluster. Kubernetes profiles, credentials and drafts are encrypted locally. Kubernetes data stays on the device and is excluded from Drive sync, shared collections and SSH backup files.
+When a workload needs a change, edit its YAML and preview the change against the Kubernetes API before applying it. Scale replicas, restart a rollout or inspect a Helm release. Available actions depend on your cluster and your Kubernetes permissions.
 
-ENCRYPTED BACKUP AND SYNC
-Optionally connect your Google account to back up and sync personal SSH connections through Google Drive’s private application storage. Backup contents are encrypted on your device before upload. Save your recovery key so you can unlock your backup on another device. You can also import and export passphrase-encrypted local SSH backup files without connecting Google Drive.
+Saved hosts and team access
+Organise connections into groups, reuse SSH identities and reach hosts through a jump server. Verify SSH host keys when connecting. Quick Connect is available for one-off sessions.
 
-SHARED COLLECTIONS
-Share selected SSH connections with a team using Google Drive permissions and a separate collection code. Reader and editor roles control collection access. Personal connections stay separate, and you can keep a private identity on your own devices. Shared collections request additional Drive access.
+Optionally back up and sync your SSH connections using your own Google Drive. BoostSSH encrypts the backup on your device before uploading it. Share selected connections with teammates and let each person use their own private identity. Keep the recovery key for restoring your backup on another device.
 
-YOUR DATA
-BoostSSH has no developer account, advertising or developer analytics. Connections go directly to servers you choose. Optional backup and sharing use your Google Drive account. The developer cannot decrypt your Drive backup or recover a lost recovery key. See the privacy policy for details about Google services and user-requested connections.
-
-Requires Android 16 or later. A Google account is optional for local terminal, Kubernetes and connection-management features. Remote connections require access to the destination server or cluster. Telnet does not provide encrypted transport.
+Kubernetes profiles and credentials stay out of Drive sync and SSH backups. You can use the terminal and Kubernetes workspace without a Google account.

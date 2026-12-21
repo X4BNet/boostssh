@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SSH and Mosh — BoostSSH guides</title>
+  <meta name="description" content="Connect to a remote machine and use its command-line tools from your phone. BoostSSH remembers your hosts, identities and terminal preferences.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="../"><img src="../assets/icon.svg" width="36" height="36" alt="">BoostSSH</a>
+    <nav aria-label="Main"><a href="../guides/ssh.html">SSH</a><a href="../guides/kubernetes.html">Kubernetes</a><a href="../#guides">Guides</a></nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh">Google Play <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="document">
+    <p class="eyebrow"><i></i> <a href="../#guides">BoostSSH guides</a></p>
+    <h1>SSH and Mosh</h1>
+    <p class="lead">Connect to a remote machine and use its command-line tools from your phone. BoostSSH remembers your hosts, identities and terminal preferences.</p>
+
+    <h2>Connect to a server</h2>
+    <p>For a one-time session, open <strong>Quick Connect</strong> on the home screen, choose SSH and enter the connection details. To save a host for later, follow these steps.</p>
+    <ol>
+      <li>Open <strong>Manage Connections</strong>. On the <strong>Connections</strong> tab, tap <strong>+</strong> and choose <strong>Connection</strong>.</li>
+      <li>Choose <strong>SSH</strong> as the connection type, enter the hostname and port, and give the connection a nickname you’ll recognize. The usual SSH port is 22.
+        <p><strong>Telnet</strong> sends passwords and session data without encryption.</p>
+      </li>
+      <li>Select a saved identity or tap <strong>Add identity</strong> to enter a username and password or private key. You can reuse the same identity across hosts.</li>
+      <li>If you reach this host through a jump host, save that SSH connection first and select it under <strong>Advanced Settings → Connect via</strong>.</li>
+      <li>Save the connection and tap its row. On the first connection, compare the host key fingerprint with a trusted copy from the server administrator. Only accept a match. If a stored key changes unexpectedly, verify the change before continuing.</li>
+    </ol>
+    <aside><p><strong>Changing networks?</strong> Choose <strong>Mosh</strong> as the connection type to keep working as you switch between Wi-Fi and mobile data. Mosh starts through SSH and requires Mosh on the remote host and a reachable UDP port.</p></aside>
+
+    <h2 id="terminal"><span id="disk">Use the terminal</span></h2>
+    <p>Tap a saved connection to open a shell on the remote machine. You can run the commands, scripts and interactive programs available to your account there.</p>
+    <ul>
+      <li><strong>Type a command.</strong> Tap the keyboard icon to show the Android keyboard. Press Enter to run the command, then hide the keyboard to see more output.</li>
+      <li><strong>Copy text.</strong> Open the terminal menu, choose <strong>Copy (from screen)</strong> and drag across the text you want. Press Back to cancel the selection.</li>
+      <li><strong>Reuse a command.</strong> Save commands you use often under <strong>Snippets</strong>. Check the active host, then choose <strong>Run Snippet</strong> in the terminal menu. Selecting a snippet runs it in that session.</li>
+    </ul>
+    <p><a href="../#ssh">Watch a saved connection open in BoostSSH</a>.</p>
+
+    <h2 id="keyboard"><span id="manifest">Customize the terminal</span></h2>
+    <p>The shortcut row gives you keys such as <strong>Ctrl</strong>, <strong>Esc</strong> and <strong>Tab</strong> while you work in a shell, editor or other terminal program. The <a href="../#manifest">terminal demo</a> shows a remote editor with this row visible.</p>
+    <ul>
+      <li>Choose <strong>Hide shortcut keys</strong> in the terminal menu to make room for more output. Choose <strong>Show shortcut keys</strong> to bring the row back.</li>
+      <li>Use <strong>Larger font</strong> to make text easier to read or <strong>Smaller font</strong> to fit more columns. You can also choose a <strong>Font</strong> and <strong>Color scheme</strong>.</li>
+    </ul>
+
+    <h2>Return to a session</h2>
+    <p>When leaving the terminal, choose <strong>Run in background</strong>. Tap the session notification to return to the same terminal. Choose <strong>Disconnect</strong> when you’re finished.</p>
+    <p>A background session can end if Android stops BoostSSH or the remote host closes the connection. Your saved host stays in <strong>Manage Connections</strong> so you can reconnect.</p>
+  </main>
+  <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="../#guides">Guides</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a></div></footer>
+</body>
+</html>
