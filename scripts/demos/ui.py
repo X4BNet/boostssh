@@ -1,6 +1,10 @@
 """Capture a portrait demo on an isolated, disposable emulator. Requires adb."""
 
-import sys, time, subprocess, shlex, os
+import os
+import shlex
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 serial = os.environ["DEMO_SERIAL"]

@@ -1,7 +1,9 @@
 """Run from the raw capture directory with an output directory as argument."""
 
+import subprocess
+import sys
 from pathlib import Path
-import sys, subprocess
+
 from imageio_ffmpeg import get_ffmpeg_exe
 
 

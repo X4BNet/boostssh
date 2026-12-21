@@ -1,5 +1,6 @@
-from ui import record, action
 import sys
+
+from ui import action, record
 
 scenes = {
     # Atlas, Overview, shop namespace. The second pod is checkout.
