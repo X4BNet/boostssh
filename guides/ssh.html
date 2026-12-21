@@ -23,12 +23,14 @@
     <p>For a one-time session, open <strong>Quick Connect</strong> on the home screen, choose SSH and enter the connection details. To save a host for later, follow these steps.</p>
     <ol>
       <li>Open <strong>Manage Connections</strong>. On the <strong>Connections</strong> tab, tap <strong>+</strong> and choose <strong>Connection</strong>.</li>
-      <li>Choose SSH, enter the hostname and port, and give the connection a nickname you’ll recognize. The usual SSH port is 22.</li>
+      <li>Choose <strong>SSH</strong> as the connection type, enter the hostname and port, and give the connection a nickname you’ll recognize. The usual SSH port is 22.
+        <p><strong>Telnet</strong> sends passwords and session data without encryption.</p>
+      </li>
       <li>Select a saved identity or tap <strong>Add identity</strong> to enter a username and password or private key. You can reuse the same identity across hosts.</li>
       <li>If you reach this host through a jump host, save that SSH connection first and select it under <strong>Advanced Settings → Connect via</strong>.</li>
       <li>Save the connection and tap its row. On the first connection, compare the host key fingerprint with a trusted copy from the server administrator. Only accept a match. If a stored key changes unexpectedly, verify the change before continuing.</li>
     </ol>
-    <aside><p><strong>Changing networks?</strong> Choose <strong>Mosh</strong> as the connection type to keep working as you switch between Wi-Fi and mobile data. Mosh starts through SSH and requires Mosh on the remote host and a reachable UDP port. Telnet sends traffic without encryption.</p></aside>
+    <aside><p><strong>Changing networks?</strong> Choose <strong>Mosh</strong> as the connection type to keep working as you switch between Wi-Fi and mobile data. Mosh starts through SSH and requires Mosh on the remote host and a reachable UDP port.</p></aside>
 
     <h2 id="terminal"><span id="disk">Use the terminal</span></h2>
     <p>Tap a saved connection to open a shell on the remote machine. You can run the commands, scripts and interactive programs available to your account there.</p>
