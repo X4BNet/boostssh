@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google-site-verification" content="R6NVlud-j7a97r9Oa0qdDN7YN69LM0ZFueneXc_6SGQ">
   <title>BoostSSH — SSH and Kubernetes for Android</title>
-  <meta name="description" content="Connect to SSH and Mosh hosts, investigate failing pods and review Kubernetes changes on Android. See BoostSSH in action and follow the guides.">
+  <meta name="description" content="BoostSSH brings an SSH and Mosh terminal and a Kubernetes workspace to Android. Save connections, use your command-line tools and manage clusters from your phone.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="demos.js" defer></script>
@@ -22,60 +22,60 @@
         <div class="pitch">
           <p class="eyebrow"><i></i> BoostSSH in action</p>
           <h1 id="hero">SSH and <br>Kubernetes <br><em>on Android.</em></h1>
-          <p class="lead">Find out why a service stopped or a pod keeps restarting. Open a terminal, check events and read logs from your phone.</p>
+          <p class="lead">Use your favorite command-line tools over SSH or Mosh. Switch to the Kubernetes workspace to browse resources, stream logs and manage workloads.</p>
           <a class="button" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19L12.5 12zm1.6-1 9 9 2.8-2.8zm0 21 11.8-6.2-2.8-2.8zm13.3-14L14.6 12l3.3 3.5 4.2-2.3c1-.6 1-1.8 0-2.4z"/></svg>Buy on Google Play</a>
           <p class="fine">Android 8.0+ · ARM64 or x86-64<br>See Google Play for local pricing and compatibility.</p>
           <div class="jump"><a href="#ssh">SSH demo ↓</a><a href="#kubernetes">Kubernetes demo ↓</a></div>
         </div>
         <figure id="ssh">
-          <figcaption><span>SSH</span> Check disk usage</figcaption>
+          <figcaption><span>SSH</span> Open a terminal</figcaption>
           <div class="phone">
-            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/ssh.webp" src="assets/demos/ssh.mp4" aria-label="Check disk usage" aria-describedby="ssh-summary"></video>
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/ssh.webp" src="assets/demos/ssh.mp4" aria-label="Open a saved SSH connection and run commands" aria-describedby="ssh-summary"></video>
           </div>
-          <p id="ssh-summary">The API can’t write to its cache. A disk check shows /data is full.</p>
-          <a class="walk" href="guides/ssh.html#disk">Check a disk over SSH <span aria-hidden="true">→</span></a>
+          <p id="ssh-summary">Tap a saved host to open a shell. Run any command available to your account on that machine.</p>
+          <a class="walk" href="guides/ssh.html#terminal">Use the terminal <span aria-hidden="true">→</span></a>
         </figure>
         <figure id="kubernetes">
-          <figcaption><span>Kubernetes</span> Trace a restart</figcaption>
+          <figcaption><span>Kubernetes</span> Explore a cluster</figcaption>
           <div class="phone">
-            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/kubernetes.webp" src="assets/demos/kubernetes.mp4" aria-label="Trace a restart" aria-describedby="kubernetes-summary"></video>
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/kubernetes.webp" src="assets/demos/kubernetes.mp4" aria-label="Open a pod from the cluster overview and inspect its events and logs" aria-describedby="kubernetes-summary"></video>
           </div>
-          <p id="kubernetes-summary">The checkout pod keeps restarting because its database URL is missing.</p>
-          <a class="walk" href="guides/kubernetes.html#logs">Investigate pod logs <span aria-hidden="true">→</span></a>
+          <p id="kubernetes-summary">See workload health at a glance. Tap a pod to inspect its containers, events and logs.</p>
+          <a class="walk" href="guides/kubernetes.html#logs">Explore the workspace <span aria-hidden="true">→</span></a>
         </figure>
       </div>
     </section>
     <section class="night" id="features" aria-labelledby="changes">
       <div class="shell split">
         <div class="pitch">
-          <p class="eyebrow"><i></i> Deployment previews</p>
-          <h2 id="changes">Review the change<br>before it ships.</h2>
-          <p class="lead">Edit a staging file over SSH or inspect a Kubernetes deployment from the cluster view. Check the diff before you decide what to apply.</p>
+          <p class="eyebrow"><i></i> Terminal and cluster tools</p>
+          <h2 id="changes">Edit files and<br>review changes.</h2>
+          <p class="lead">Use your usual editor on a remote host. For Kubernetes, edit a resource directly in BoostSSH and preview the changes before applying them.</p>
           <p class="fine">All four demos show BoostSSH on an Android emulator with sample data.</p>
         </div>
         <figure id="manifest">
-          <figcaption><span>SSH</span> Edit a manifest</figcaption>
+          <figcaption><span>SSH</span> Work with terminal apps</figcaption>
           <div class="phone">
-            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/manifest.webp" src="assets/demos/manifest.mp4" aria-label="Edit a manifest" aria-describedby="manifest-summary"></video>
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/manifest.webp" src="assets/demos/manifest.mp4" aria-label="Edit a remote file in Vim and review it with Git" aria-describedby="manifest-summary"></video>
           </div>
-          <p id="manifest-summary">Change the replica count in Vim, then check the saved file with Git.</p>
-          <a class="walk" href="guides/ssh.html#manifest">Edit a file over SSH <span aria-hidden="true">→</span></a>
+          <p id="manifest-summary">Keep Ctrl, Esc and Tab within reach on the shortcut row, or hide it to see more of your terminal.</p>
+          <a class="walk" href="guides/ssh.html#keyboard">Customize the terminal <span aria-hidden="true">→</span></a>
         </figure>
         <figure id="deployment">
-          <figcaption><span>Kubernetes</span> Review an image update</figcaption>
+          <figcaption><span>Kubernetes</span> Preview a deployment</figcaption>
           <div class="phone">
-            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/deployment.webp" src="assets/demos/deployment.mp4" aria-label="Review an image update" aria-describedby="deployment-summary"></video>
+            <video width="720" height="1280" controls muted loop playsinline preload="none" poster="assets/demos/deployment.webp" src="assets/demos/deployment.mp4" aria-label="Edit a deployment and compare the current and proposed container images" aria-describedby="deployment-summary"></video>
           </div>
-          <p id="deployment-summary">Compare the old and new checkout image tags before applying the change.</p>
-          <a class="walk" href="guides/kubernetes.html#deployment">Preview a deployment <span aria-hidden="true">→</span></a>
+          <p id="deployment-summary">Compare your draft with the live deployment and see what a change would affect.</p>
+          <a class="walk" href="guides/kubernetes.html#deployment">Review changes <span aria-hidden="true">→</span></a>
         </figure>
       </div>
     </section>
     <section id="guides" class="shell library" aria-labelledby="guide-title">
       <p class="eyebrow"><i></i> Guides</p><h2 id="guide-title">Get started with BoostSSH</h2>
       <div class="cards">
-        <a href="guides/ssh.html"><h3>SSH and Mosh</h3><p>Save a host, connect through a jump host and return to a running session.</p></a>
-        <a href="guides/kubernetes.html"><h3>Kubernetes</h3><p>Import a cluster, choose a namespace and troubleshoot a workload.</p></a>
+        <a href="guides/ssh.html"><h3>SSH and Mosh</h3><p>Save hosts, reuse identities and return to sessions running in the background.</p></a>
+        <a href="guides/kubernetes.html"><h3>Kubernetes</h3><p>Import clusters, switch namespaces and work with pods and deployments.</p></a>
         <a href="guides/backup.html"><h3>Backup and recovery</h3><p>Export a local file or set up encrypted backups with Google Drive.</p></a>
         <a href="guides/sharing.html"><h3>Shared collections</h3><p>Share selected connections with a team and choose which credentials to include.</p></a>
       </div>

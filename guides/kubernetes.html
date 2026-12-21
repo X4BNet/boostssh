@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Kubernetes — BoostSSH guides</title>
-  <meta name="description" content="Connect a cluster, investigate a restarting pod and review a deployment update from your Android device.">
+  <meta name="description" content="Use the Kubernetes workspace to switch between clusters, browse resources and manage workloads from your phone.">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -17,35 +17,38 @@
   <main class="document">
     <p class="eyebrow"><i></i> <a href="../#guides">BoostSSH guides</a></p>
     <h1>Kubernetes</h1>
-    <p class="lead">Connect a cluster, investigate a restarting pod and review a deployment update from your Android device.</p>
+    <p class="lead">Use the Kubernetes workspace to switch between clusters, browse resources and manage workloads from your phone.</p>
 
     <h2>Import a cluster</h2>
     <ol>
       <li>Get a kubeconfig from a trusted source. In <strong>Manage Connections → Connections</strong>, tap <strong>+</strong> and choose <strong>Import kubeconfig</strong>. You can also create a profile with <strong>Kubernetes cluster</strong>.</li>
       <li>Choose a file or folder, or paste YAML and tap <strong>Preview contexts</strong>. Check each server address. Select the contexts you need and tap <strong>Import selected contexts</strong>.</li>
-      <li>Open the saved cluster. Verify the active context and use the namespace selector to narrow the overview. The examples use the Atlas cluster and the <code>shop</code> namespace.</li>
+      <li>Tap the saved cluster to open its workspace. Check the active context and use the namespace selector to choose which resources to display.</li>
     </ol>
     <aside><p><strong>Sign-in requirements</strong> · BoostSSH does not run external kubeconfig credential plugins. If your desktop setup relies on one, ask the administrator about a token, a client certificate or OpenID Connect. Select referenced certificate and key files separately if the import needs them.</p></aside>
     <p>Cluster permissions determine which resources and actions are available. You can use a saved SSH route to reach a private cluster. For a new phone, keep your cluster setup instructions separately. SSH backups and shared collections exclude Kubernetes data.</p>
 
-    <h2 id="logs">Diagnose a restarting pod</h2>
-    <p>In the <a href="../#kubernetes">troubleshooting demo</a>, the overview reports one pod that isn’t ready. Each step narrows the cause.</p>
+    <h2 id="logs">Explore the workspace</h2>
+    <p>Start on <strong>Overview</strong> for a summary of workload health in the selected namespace. Tap a tile to open the corresponding list, or use <strong>Resources</strong> to browse by type.</p>
     <ol>
-      <li>Tap <strong>Pods</strong> and find <code>checkout-7cf89</code>. It shows <strong>CrashLoopBackOff</strong>, zero ready containers and four restarts.</li>
-      <li>Open the pod. Check the last termination on <strong>Containers</strong>, then open <strong>Events</strong>. The BackOff warning confirms Kubernetes is delaying another restart.</li>
-      <li>Return to <strong>Containers</strong> and tap <strong>Previous logs</strong> for checkout. The previous instance reports <code>Missing DATABASE_URL</code>. Check how that setting reaches the container before restarting it.</li>
+      <li>Open <strong>Pods</strong> and select a pod. The list shows readiness, restart counts and status.</li>
+      <li>On <strong>Containers</strong>, choose a container to view its logs or open a shell. Use <strong>Events</strong> to see what Kubernetes has reported about the pod.</li>
+      <li>If a container restarted, choose <strong>Previous logs</strong> to read output from the last instance, when available. Switch back to current logs to follow the running container.</li>
     </ol>
-    <p>Previous logs depend on what the cluster retained. For an active container, use its current logs. If access is denied, check your namespace and permission to read pod logs.</p>
+    <p><a href="../#kubernetes">Watch the workspace demo</a> to see how to move from the overview to container logs.</p>
 
-    <h2 id="deployment">Review an image update</h2>
-    <p>The <a href="../#deployment">deployment demo</a> shows a separate staging change. Use a workload you have permission to edit.</p>
+    <h2 id="deployment">Edit and preview changes</h2>
+    <p>BoostSSH lets you edit workload settings and review the resulting YAML before you apply a change. Available actions depend on the resource and your cluster permissions.</p>
     <ol>
-      <li>From the overview, open <strong>Deployments</strong>, choose checkout, then tap the pencil to edit its containers.</li>
-      <li>In the checkout image field, change the tag from <code>2.4.1</code> to <code>2.5.0</code>. Keep the registry and image name intact.</li>
-      <li>Choose <strong>Review changes in YAML</strong>, then <strong>Review changes</strong>. BoostSSH asks the cluster for a dry run. If validation fails, return to the editor and resolve the error.</li>
-      <li>Compare the current and proposed images. Use <strong>Show detailed diff</strong> to check other fields. Stop here to keep the change as a draft. <strong>Save changes</strong> applies the change and can replace running pods.</li>
+      <li>Open <strong>Deployments</strong>, select a workload and tap the pencil icon.</li>
+      <li>Adjust the fields you need, such as the replica count or a container image.</li>
+      <li>Choose <strong>Review changes in YAML</strong>, then <strong>Review changes</strong>. BoostSSH asks the cluster to validate the draft with a dry run.</li>
+      <li>Compare the current and proposed values. Choose <strong>Show detailed diff</strong> to inspect individual fields. You can return to the editor or leave the change as a draft. <strong>Save changes</strong> applies it to the cluster and can replace running pods.</li>
     </ol>
-    <p>Where supported, you can also explore custom resources, open a container shell, transfer files, forward ports and manage Helm releases, Argo CD applications and Flux reconciliation.</p>
+    <p><a href="../#deployment">Watch a deployment preview in BoostSSH</a>.</p>
+
+    <h2>More ways to work with a cluster</h2>
+    <p>Depending on your cluster and permissions, you can transfer container files, forward a Pod or Service port to your device, and explore custom resources. The <strong>Applications</strong> tab gives you access to Helm releases, Argo CD applications and Flux resources where available.</p>
   </main>
   <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="../#guides">Guides</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a></div></footer>
 </body>
