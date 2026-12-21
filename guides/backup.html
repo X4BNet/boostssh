@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Backup and recovery — BoostSSH guides</title>
+  <meta name="description" content="Choose a local file for a manual transfer, or Google Drive for ongoing backup and sync. Each method has its own way to unlock your data.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="../"><img src="../assets/icon.svg" width="36" height="36" alt="">BoostSSH</a>
+    <nav aria-label="Main"><a href="../guides/ssh.html">SSH</a><a href="../guides/kubernetes.html">Kubernetes</a><a href="../#guides">Guides</a></nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh">Google Play <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="document">
+    <p class="eyebrow"><i></i> <a href="../#guides">BoostSSH guides</a></p>
+    <h1>Backup and recovery</h1>
+    <p class="lead">Choose a local file for a manual transfer, or Google Drive for ongoing backup and sync. Each method has its own way to unlock your data.</p>
+
+    <aside><p><strong>Before switching phones</strong> · Keep your original device until you have checked the restored connections. Store your file passphrase or Drive recovery key separately from the backup.</p></aside>
+    <h2>What a personal backup can contain</h2>
+    <p>Personal backups can include saved connections, identities with passwords and private keys, snippets, groups, port forwards, host trust and selected settings. Treat the backup and its unlock information as sensitive.</p>
+    <p>Personal SSH backups exclude Kubernetes profiles, credentials and drafts. A local export also excludes shared collection records. Keep your kubeconfig and any collection recovery codes separately.</p>
+
+    <h2>Transfer an encrypted local file</h2>
+    <ol>
+      <li>Open <strong>Google Drive sync</strong> on the home screen. From its overview, open the top-right menu and choose <strong>Backup settings → Local backup files</strong>. You can use this without signing in to Google.</li>
+      <li>Choose a file passphrase and tap <strong>Export encrypted file</strong>. Save the resulting file somewhere you can reach from the other device.</li>
+      <li>On the destination, open the same local files screen. Enter the file passphrase, choose import and select the file. Import merges personal records. Check your connections and identities afterward.</li>
+    </ol>
+
+    <h2>Set up and restore with Drive</h2>
+    <ol>
+      <li>Open <strong>Google Drive sync → Connect Google Drive</strong>. Select an account and review the requested access to app data.</li>
+      <li>For a new backup, save the personal recovery key when prompted. Check the sync status after the first upload. You can find the key again under <strong>Backup settings → Personal recovery key</strong> while you still have access.</li>
+      <li>On another device, connect the same account. Choose the correct backup if several appear. Enter its recovery key when prompted, let sync finish and check the restored records.</li>
+    </ol>
+    <p>Google sign-in alone cannot decrypt your backup. Android may transfer a recovery capsule on supported devices. Cloud recovery depends on Android reporting end-to-end encryption. Keep the key even if automatic recovery has worked before. The developer cannot recover it for you.</p>
+    <p>Use personal history to review an earlier snapshot. Daily recovery points cover a 30-day window. The newest two snapshots per installation can be older. A backup made under a previous key can require that original key.</p>
+
+    <h2>Choose what happens when you stop syncing</h2>
+    <p>Open <strong>Backup settings</strong> and check the selected account before using these controls.</p>
+    <ul>
+      <li><strong>Pause sync</strong> stops automatic backups and team updates on this device. Local data and Drive backups remain.</li>
+      <li><strong>Remove account from this device</strong> clears local sync keys and shared collection data. Personal connections and remote backups remain.</li>
+      <li><strong>Delete personal Drive backup</strong> deletes the selected personal vault from Drive and pauses sync. Local personal connections and shared folders remain.</li>
+    </ul>
+    <p>For team access, see <a href="sharing.html">shared collections</a>. For storage and network details, read the <a href="../privacy.html">privacy policy</a>.</p>
+  </main>
+  <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="../#guides">Guides</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a></div></footer>
+</body>
+</html>

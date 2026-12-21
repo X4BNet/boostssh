@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SSH and Mosh — BoostSSH guides</title>
+  <meta name="description" content="Open a one-time terminal or save a host for later. Then use a staging session to diagnose a write failure and review a file change.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="../"><img src="../assets/icon.svg" width="36" height="36" alt="">BoostSSH</a>
+    <nav aria-label="Main"><a href="../guides/ssh.html">SSH</a><a href="../guides/kubernetes.html">Kubernetes</a><a href="../#guides">Guides</a></nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.splitice.boostssh">Google Play <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="document">
+    <p class="eyebrow"><i></i> <a href="../#guides">BoostSSH guides</a></p>
+    <h1>SSH and Mosh</h1>
+    <p class="lead">Open a one-time terminal or save a host for later. Then use a staging session to diagnose a write failure and review a file change.</p>
+
+    <h2>Connect to a server</h2>
+    <p>For a single visit, choose <strong>Quick Connect</strong> on the home screen. Choose SSH and enter your server details. For a host you use regularly, save it instead.</p>
+    <ol>
+      <li>Open <strong>Manage Connections</strong>. On the <strong>Connections</strong> tab, tap <strong>+</strong> and choose <strong>Connection</strong>.</li>
+      <li>Give the host a nickname such as Staging. Choose SSH, then enter the hostname and port supplied by your administrator. The usual SSH port is 22.</li>
+      <li>Choose an identity or tap <strong>Add identity</strong>. Enter the username and select the authentication method your server accepts. Save the identity.</li>
+      <li>If you reach this host through a jump host, save that SSH connection first and select it under <strong>Advanced Settings → Connect via</strong>.</li>
+      <li>Save the connection and tap its row. On the first connection, compare the host key fingerprint with a trusted copy from the server administrator. Only accept a match. If a stored key changes unexpectedly, verify the change before continuing.</li>
+    </ol>
+    <aside><p><strong>Changing networks?</strong> Mosh starts through SSH and can keep a terminal usable as your connection changes. The remote host needs Mosh installed and a reachable UDP port. Telnet sends traffic without encryption.</p></aside>
+
+    <h2 id="disk">Find out why a write failed</h2>
+    <p>In the <a href="../#ssh">disk usage demo</a>, a staging API fails at startup. The SSH session runs two read-only checks against sample data.</p>
+    <ol>
+      <li>Run <code>df -h</code> and find the filesystem for the application’s data directory. In this example, <code>/data</code> is at 100% with no space available.</li>
+      <li>From the sample log directory, run <code>tail api.log</code>. On your server, use the actual service log path.</li>
+      <li>Match the failing path, <code>/data/cache</code>, to the full volume. The message <strong>No space left on device</strong> explains why the API stopped. Check the service’s retention rules before removing any files.</li>
+    </ol>
+
+    <h2 id="manifest">Review a staging manifest</h2>
+    <p>The <a href="../#manifest">manifest demo</a> uses a disposable Git checkout on the remote host. The commands run on that host.</p>
+    <ol>
+      <li>In a test repository, run <code>git diff</code>. The committed file has two replicas and the working copy already has three.</li>
+      <li>Open <code>vim staging.yaml</code>. Move to the replica count, replace the digit with <code>4</code> and save with <code>:wq</code>.</li>
+      <li>Run <code>git diff</code> again. The new comparison shows two replicas changing to four. This saves a file without applying it to a cluster.</li>
+    </ol>
+    <p>For a server-side preview, see <a href="kubernetes.html#deployment">review an image update</a>.</p>
+
+    <h2>Reuse commands and resume a session</h2>
+    <p>Manage saved commands under <strong>Snippets</strong>. In the terminal menu, select a snippet to run it. Check the command and destination first, especially when switching between staging and production.</p>
+    <p>When leaving the terminal, choose <strong>Run in background</strong> to keep the session open. Return through the active session notification. Disconnect when finished. A background session can still end if Android stops the app or the host closes the connection.</p>
+  </main>
+  <footer class="shell footer"><span>BoostSSH · X4BNet</span><div><a href="../#guides">Guides</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a></div></footer>
+</body>
+</html>
