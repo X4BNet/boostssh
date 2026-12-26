@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BoostSSH for Windows privacy policy</title>
+  <meta name="description" content="How BoostSSH for Windows uses connection details, SSH keys, terminal recordings, Kubernetes profiles and optional Google Drive sync.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="shell masthead">
+  <a class="brand" href="./"><img src="assets/icon.svg" width="38" height="38" alt=""><span>BoostSSH</span></a>
+  <nav aria-label="Main"><a href="./">Home</a><a href="privacy.html">Android privacy</a></nav>
+</header>
+<main class="document">
+  <p class="eyebrow">UPDATED 27 DECEMBER 2026</p>
+  <h1>Windows privacy policy</h1>
+  <p class="lead">Your saved connections live on your PC. BoostSSH connects directly to the destinations you choose. The developer operates no server that receives your address book or terminal sessions.</p>
+  <p>This policy covers the Microsoft Store and portable versions of <a href="https://github.com/X4BNet/boostssh-desktop">BoostSSH Desktop for Windows</a> from the X4BNet project. The app includes no advertising or developer analytics. You can use it without a Google account.</p>
+
+  <h2>What stays on your PC</h2>
+  <p>BoostSSH saves the hosts, usernames, passwords, private keys, host fingerprints, groups, icons, snippets, forwarding rules and preferences you choose to keep. It uses these records to organize and open connections, authenticate you and check the identity of servers. Windows Data Protection protects saved profile values for your Windows account. Startup errors can leave a local diagnostic log with error types and stack traces.</p>
+  <p>The Store app and portable EXE have separate profiles by default. Each has its own sessions, local settings and agent permissions. Anyone with access to your unlocked account may be able to use or read your data. Protect your Windows sign-in and lock your PC when you leave it.</p>
+
+  <h2>Servers, terminals and files</h2>
+  <p>The servers and jump hosts you select can see your network address and the authentication details needed for their part of the connection. Your destination receives the commands, pasted text and files you send. Port forwarding carries traffic between your local applications and the destinations you configure. Remote operators may log this activity. Telnet sends data in plain text.</p>
+  <p>Local shells run on your PC. Programs you start can access files and network services under their own permissions. Files you download or export and text you copy to the clipboard can remain available outside BoostSSH.</p>
+
+  <h2>Optional SSH agent</h2>
+  <p>When you enable the agent, approved clients on Windows or Windows Subsystem for Linux (WSL) can list selected public keys and request signatures. Forwarding gives the selected remote session similar access. The private key stays with the agent, but an approved client can use a signature to authenticate as you.</p>
+  <p>To check an application request, BoostSSH examines local process details such as executable paths, process IDs, parent applications, package identity and sandbox status. It may read executable files to check their hashes. WSL can send caller information to the Windows app. These checks run locally. Saved rules can contain executable paths, hashes, key fingerprints and your decision. Review or disable access under <strong>Settings → SSH agent</strong>.</p>
+
+  <h2>Optional Kubernetes tools</h2>
+  <p>BoostSSH protects saved Kubernetes profiles and credentials locally. Cluster queries send authentication information and requests to your configured endpoints. Kubernetes profiles stay out of address book backups and sync. Downloading kubectl or Helm contacts the upstream provider, which receives ordinary request details such as your IP address and the tool version and platform requested.</p>
+
+  <h2>Google Drive and shared collections</h2>
+  <p>In builds with Drive support, Google handles sign-in through your browser. BoostSSH stores a protected refresh token locally so it can sync after you sign in. Personal sync requests <code>drive.appdata</code> access. It encrypts your address book on your device before upload. Backups may include saved credentials, private keys, snippets, host trust records and selected preferences. Keep your recovery key private. The developer cannot recover it for you.</p>
+  <p>Shared collections request the broader <code>drive</code> permission separately to access collection folders shared across accounts. BoostSSH encrypts collection contents before upload. Members with folder access and the collection code can read what you publish, including any credentials you explicitly include. Check snippets for sensitive text before sharing. Removing access cannot erase copies others already made.</p>
+  <p>Google processes account, permission, file and network metadata, including identifiers needed to match backups across devices. BoostSSH uses Google API data only for the sync, recovery, sharing and transcript transfers you request. The developer does not sell it or use it for advertising. See the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements, and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+  <h2>Optional session recordings</h2>
+  <p>Recording is off by default. If enabled, BoostSSH saves terminal output, the connection destination and timing information locally. Output can include echoed commands and secrets. Use <strong>Logs</strong> to review recordings, choose how long to keep them, set a transcript passphrase or delete local copies.</p>
+  <aside>Uploading a transcript to Drive requires a separate action. <strong>A transcript recorded without a passphrase can be read on Drive.</strong> Local protection does not travel with it. Deleting the local copy leaves any uploaded copy in place.</aside>
+
+  <h2>Reviewing and removing your data</h2>
+  <p>Use the app’s editors to review, change or delete saved records. Use <strong>Settings → Encrypted backup files</strong> to export an address book with a separate file passphrase. Records remain in the local profile until changed, deleted or cleared. Before resetting or uninstalling the Store app, save any data you need outside its profile. To clear the portable app’s data, exit BoostSSH and remove its profile folder, normally <code>%LOCALAPPDATA%\BoostSSH</code>.</p>
+  <p>Signing out clears the app’s saved Drive authorization tokens and retains local records. You can also <a href="https://myaccount.google.com/connections">revoke Google account access</a>. Signing out or uninstalling does not erase Drive backups, shared folders, transcripts, exported files or data held by remote servers. Manage stored app data through Google Drive settings and shared copies with their owners. Removing stored app data may affect every device using the same Google account.</p>
+
+  <h2>Other services and contact</h2>
+  <p>Microsoft handles Store downloads, updates and Windows diagnostics under the <a href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft Privacy Statement</a>. GitHub hosts this website and the project repository and may process web requests under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy Statement</a>.</p>
+  <p>We will post policy changes on this page with a revised date. For privacy questions, contact <a href="mailto:me@mheard.com">me@mheard.com</a>. Please leave passwords, keys, recovery codes, connection details and recordings out of support messages and public issues.</p>
+</main>
+<footer class="shell footer"><a href="./">BoostSSH home</a><a href="privacy.html">Android privacy policy</a></footer>
+</body>
+</html>

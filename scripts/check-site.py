@@ -7,7 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8766").rstrip("/") + "/"
 PLAY = "https://play.google.com/store/apps/details?id=com.splitice.boostssh"
-PAGES = ["", "privacy.html", "terms.html"] + [
+PAGES = ["", "privacy.html", "privacy-windows.html", "terms.html"] + [
     f"guides/{name}.html" for name in ("ssh", "kubernetes", "backup", "sharing")
 ]
 
@@ -20,6 +20,11 @@ def check_pages(browser):
     for path in PAGES:
         page.goto(BASE + path)
         expect(page.locator("h1")).to_have_count(1)
+        if path == "privacy.html":
+            expect(page.locator('a[href="privacy-windows.html"]')).to_be_visible()
+        if path == "privacy-windows.html":
+            expect(page.locator('a[href="https://github.com/X4BNet/boostssh-desktop"]').first).to_be_visible()
+            expect(page.locator('a[href^="mailto:"]')).to_be_visible()
         ids[page.url] = page.locator("[id]").evaluate_all("els => els.map(e => e.id)")
         links.update(page.locator("a").evaluate_all("els => els.map(e => e.href)"))
         if not path or path.startswith("guides/"):
